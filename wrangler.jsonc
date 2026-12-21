@@ -1,8 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "diurus",
+  "account_id": "bb2c1b6af93981fdd0a97da3b26aa82c",
   "main": "server/index.ts",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    {
+      "pattern": "botara.my.id/*",
+      "zone_name": "botara.my.id"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
@@ -12,8 +19,7 @@
     {
       "binding": "DB",
       "database_name": "diurus-db",
-      // Ganti dengan database_id dari `wrangler d1 create diurus-db` sebelum deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ed065808-1ac9-487e-9aaa-d63e87c71aac",
       "migrations_dir": "migrations"
     }
   ]
