@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --color-ink: #0c1d1a;
+  --color-ink-2: #16322c;
+  --color-ink-3: #23453d;
+  --color-brand: #0f6b5c;
+  --color-brand-600: #0b574a;
+  --color-brand-700: #084438;
+  --color-brand-50: #e9f4ef;
+  --color-mint: #cdeadd;
+  --color-mint-2: #e6f5ee;
+  --color-sand: #f7f4ec;
+  --color-sand-2: #efe9dc;
+  --color-paper: #ffffff;
+  --color-line: #e2e6e0;
+  --color-line-dark: #d5dbd4;
+  --color-muted: #5d6d68;
+  --color-coral: #d55e3a;
+  --color-amber: #c4861c;
+  --color-sky: #3a6e8f;
+  --color-rose: #b04a5c;
+}
+
+:root {
+  --background: #f7f4ec;
+  --foreground: #0c1d1a;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #cdeadd;
+  color: #084438;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.9rem 1.25rem;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .btn-dark {
+    background: var(--color-ink);
+    color: #f8f5ec;
+  }
+
+  .btn-dark:hover:not(:disabled) {
+    background: var(--color-ink-3);
+  }
+
+  .btn-brand {
+    background: var(--color-brand);
+    color: #ffffff;
+  }
+
+  .btn-brand:hover:not(:disabled) {
+    background: var(--color-brand-600);
+  }
+
+  .btn-light {
+    background: #ffffff;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-dark);
+  }
+
+  .btn-light:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+
+  .btn-sm {
+    padding: 0.6rem 0.9rem;
+    font-size: 13px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--color-line-dark);
+    background: #ffffff;
+    padding: 0.75rem 0.9rem;
+    font-size: 14px;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: #93a09b;
+  }
+
+  .field:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgba(15, 107, 92, 0.12);
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(12, 29, 26, 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(12, 29, 26, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(12, 29, 26, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-up {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
